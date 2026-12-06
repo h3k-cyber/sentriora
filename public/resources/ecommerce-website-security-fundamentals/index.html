@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Website Security Fundamentals | Sentriora Resources</title>
+  <meta name="description" content="Essential security practices for online stores handling customer data, payments, and personal information.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="canonical" href="https://sentriora.netlify.app/resources/ecommerce-website-security-fundamentals/">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-container">
+      <a href="/" class="logo">
+        <img src="/favicon.svg" alt="Sentriora Logo" class="logo-icon">
+        <span>SENTRIORA</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/methodology/" class="nav-link">Methodology</a></li>
+        <li><a href="/certification/" class="nav-link">Certification</a></li>
+        <li><a href="/pricing/" class="nav-link">Pricing</a></li>
+        <li><a href="/register/" class="btn btn-primary">Join Early Access</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-tagline" style="background: rgba(0, 229, 160, 0.1); border-color: rgba(0, 229, 160, 0.2);">Security Fundamentals</div>
+      <h1 class="hero-title">E-Commerce Website Security <span class="text-gradient">Fundamentals</span></h1>
+      <p class="hero-description">Essential security practices for online stores handling customer data, payments, and personal information.</p>
+    </div>
+  </header>
+
+  <article class="section" style="padding-bottom: 6rem;">
+    <div class="container" style="max-width: 800px;">
+      <section style="margin-bottom: 3rem;">
+        <h2>Why E-Commerce Security Is Different</h2>
+        <p class="text-muted" style="margin-top: 1rem; line-height: 1.8;">
+          E-commerce websites process payments, store personal data, and manage customer accounts. They face higher regulatory scrutiny (PCI DSS, GDPR, DPDP), are high-value targets for attackers, and suffer severe business impact from breaches including chargebacks, fraud losses, and permanent customer attrition.
+        </p>
+      </section>
+
+      <section style="margin-bottom: 3rem;">
+        <h2>Critical Security Controls</h2>
+        <ul style="list-style: disc; padding-left: 1.5rem; color: var(--secondary-text); line-height: 2; margin-top: 1rem;">
+          <li><strong>Payment Security:</strong> Use PCI DSS validated payment processors. Never store full card numbers. Implement 3D Secure where applicable.</li>
+          <li><strong>Transport Encryption:</strong> TLS 1.2+ everywhere. HSTS with preload. Certificate transparency monitoring.</li>
+          <li><strong>Authentication:</strong> Mandatory MFA for admin access. Rate-limited login. Account recovery without SMS fallback.</li>
+          <li><strong>Input Validation:</strong> Parameterized queries everywhere. Output encoding for XSS prevention. CSP headers.</li>
+          <li><strong>Access Control:</strong> Role-based permissions. Regular access reviews. Session management with secure flags.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom: 3rem;">
+        <h2>Common E-Commerce Vulnerabilities</h2>
+        <ul style="list-style: disc; padding-left: 1.5rem; color: var(--secondary-text); line-height: 2; margin-top: 1rem;">
+          <li><strong>Price Manipulation:</strong> Client-side price validation bypass, negative quantities, coupon stacking.</li>
+          <li><strong>Race Conditions:</strong> Inventory overselling, gift card double-spend, loyalty point abuse.</li>
+          <li><strong>IDOR:</strong> Accessing other users' orders, invoices, or account data.</li>
+          <li><strong>Third-Party Risk:</strong> Compromised payment widgets, analytics scripts, chat widgets.</li>
+          <li><strong>Business Logic:</strong> Refund abuse, referral loops, loyalty program exploitation.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom: 3rem;">
+        <h2>Compliance Considerations</h2>
+        <p class="text-muted" style="margin-top: 1rem; line-height: 1.8;">
+          Depending on your market and transaction volume, you may need:
+        </p>
+        <ul style="list-style: disc; padding-left: 1.5rem; color: var(--secondary-text); line-height: 2; margin-top: 1rem;">
+          <li><strong>PCI DSS:</strong> Payment card industry data security standard.</li>
+          <li><strong>GDPR:</strong> EU data protection for EU customers.</li>
+          <li><strong>DPDP Act:</strong> India's Digital Personal Data Protection Act.</li>
+          <li><strong>CCPA/CPRA:</strong> California consumer privacy.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom: 3rem;">
+        <h2>Ongoing Security Operations</h2>
+        <p class="text-muted" style="margin-top: 1rem; line-height: 1.8;">
+          Security is not a one-time project. Essential ongoing practices:
+        </p>
+        <ul style="list-style: disc; padding-left: 1.5rem; color: var(--secondary-text); line-height: 2; margin-top: 1rem;">
+          <li>Weekly vulnerability scanning and monthly penetration testing.</li>
+          <li>Dependency scanning and automated security updates.</li>
+          <li>Log aggregation and anomaly detection.</li>
+          <li>Incident response plan with regular tabletop exercises.</li>
+          <li>Vendor security reviews for critical third parties.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom: 3rem;">
+        <h2>How Sentriora Helps</h2>
+        <p class="text-muted" style="margin-top: 1rem; line-height: 1.8;">
+          Sentriora's planned OLYMPUS three-agent system is designed to continuously assess e-commerce attack surfaces including payment flows, business logic, authentication, and third-party integrations. Weekly reassessments catch regressions from deployments. Emerging threat monitoring (ARGUS) tracks payment-industry specific advisories. Certification provides customer-facing proof of security commitment.
+        </p>
+        <div style="text-align: center; margin-top: 2rem;">
+          <a href="/pricing/" class="btn btn-primary">View Founding Pricing</a>
+        </div>
+      </section>
+
+      <hr style="border-color: var(--muted-border); margin: 3rem 0;">
+      <p class="text-muted" style="font-size: 0.85rem;">
+        <strong>Related:</strong>
+        <a href="/resources/why-website-security-matters/" style="color: var(--electric-cyan);">Why Security Matters</a> |
+        <a href="/methodology/" style="color: var(--electric-cyan);">OLYMPUS Methodology</a> |
+        <a href="/resources/what-security-certification-means/" style="color: var(--electric-cyan);">What Certification Means</a>
+      </p>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="container" style="text-align: center;">
+      <p class="text-muted" style="font-size: 0.85rem;">&copy; 2026 Sentriora. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

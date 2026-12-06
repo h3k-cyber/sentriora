@@ -1,0 +1,12 @@
+# robots.txt for Sentriora
+User-agent: *
+Allow: /
+
+# Disallow registration confirmation page from indexing
+Disallow: /registered/
+
+# Sitemap location
+Sitemap: https://sentriora.netlify.app/sitemap.xml
+
+# Host
+Host: https://sentriora.netlify.app
