@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5A0" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+  <path d="M16 2L4 7v9c0 7.5 5 12.5 12 15 7-2.5 12-7.5 12-15V7L16 2z" fill="#101827" stroke="url(#shieldGrad)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="16" cy="15" r="4" fill="url(#shieldGrad)" />
+  <path d="M13 15l2 2 4-4" fill="none" stroke="#05070D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

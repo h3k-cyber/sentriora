@@ -1,0 +1,16 @@
+/* Netlify Security Headers */
+/* Security configuration for the Sentriora pre-launch website */
+
+/* Strict Content Security Policy for improved security */
+/* Compatible with required static resources and form functionality */
+
+/*
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self';
+*/
+
+/* Recommended Headers for production */
+/*
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: geolocation=(), microphone=(), camera=()
+*/

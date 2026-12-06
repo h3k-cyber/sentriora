@@ -1,0 +1,221 @@
+.hero {
+  padding: 10rem 0 6rem;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.4;
+}
+
+.hero-tagline {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 229, 160, 0.1);
+  border: 1px solid rgba(0, 229, 160, 0.2);
+  border-radius: 100px;
+  color: var(--emerald);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: slideUp 0.8s ease-out;
+}
+
+.hero-description {
+  font-size: 1.2rem;
+  color: var(--secondary-text);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  animation: slideUp 0.8s ease-out 0.1s both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  animation: slideUp 0.8s ease-out 0.2s both;
+}
+
+/* Features Bento Grid */
+.section {
+  padding: 8rem 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 240px;
+  gap: 1.5rem;
+}
+
+.bento-item {
+  background: var(--midnight);
+  border: 1px solid var(--muted-border);
+  border-radius: 20px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.bento-item:hover {
+  border-color: var(--electric-cyan);
+  background: var(--elevated-surface);
+  transform: translateY(-5px);
+}
+
+.bento-item-1 { grid-column: span 2; grid-row: span 2; }
+.bento-item-2 { grid-column: span 1; grid-row: span 1; }
+.bento-item-3 { grid-column: span 1; grid-row: span 2; }
+.bento-item-4 { grid-column: span 1; grid-row: span 1; }
+.bento-item-5 { grid-column: span 1; grid-row: span 1; }
+
+.bento-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 1.5rem;
+  color: var(--electric-cyan);
+}
+
+.bento-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.bento-text {
+  color: var(--secondary-text);
+  font-size: 0.95rem;
+}
+
+/* Architecture Visualization */
+.architecture-viz {
+  background: var(--midnight);
+  border: 1px solid var(--muted-border);
+  border-radius: 24px;
+  padding: 4rem;
+  margin-top: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Pricing Card */
+.pricing-card {
+  max-width: 450px;
+  margin: 0 auto;
+  background: var(--elevated-surface);
+  border: 1px solid var(--emerald);
+  border-radius: 24px;
+  padding: 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-badge {
+  position: absolute;
+  top: 1.5rem;
+  right: -2rem;
+  background: var(--emerald);
+  color: var(--obsidian);
+  padding: 0.25rem 3rem;
+  transform: rotate(45deg);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.price {
+  font-size: 4rem;
+  font-weight: 800;
+  margin: 1.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.price-currency { font-size: 1.5rem; margin-top: -1rem; }
+.price-period { font-size: 1rem; color: var(--secondary-text); margin-top: 1.5rem; }
+
+/* FAQ Accordion */
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--muted-border);
+  padding: 1.5rem 0;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.faq-answer {
+  padding-top: 1rem;
+  color: var(--secondary-text);
+  display: none;
+}
+
+.faq-item.active .faq-answer {
+  display: block;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 992px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: auto;
+  }
+  .bento-item-1, .bento-item-3 { grid-column: span 2; }
+}
+
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .bento-item-1, .bento-item-3 { grid-column: span 1; }
+}
