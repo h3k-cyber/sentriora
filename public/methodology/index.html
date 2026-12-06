@@ -9,6 +9,34 @@
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="canonical" href="https://sentriora.netlify.app/methodology/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="OLYMPUS Intelligence System | Sentriora Methodology">
+  <meta property="og:description" content="Discover Sentriora's OLYMPUS multi-agent intelligence system. Three specialized agents (ZEUS, ATHENA, HEPHAESTUS) working together for rigorous security assessment.">
+  <meta property="og:url" content="https://sentriora.netlify.app/methodology/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sentriora.netlify.app/assets/images/og-default.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OLYMPUS Intelligence System | Sentriora Methodology">
+  <meta name="twitter:description" content="Discover Sentriora's OLYMPUS multi-agent intelligence system. Three specialized agents (ZEUS, ATHENA, HEPHAESTUS) working together for rigorous security assessment.">
+
+  <!-- JSON-LD WebPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "OLYMPUS Intelligence System | Sentriora Methodology",
+    "description": "Discover Sentriora's OLYMPUS multi-agent intelligence system. Three specialized agents (ZEUS, ATHENA, HEPHAESTUS) working together for rigorous security assessment.",
+    "url": "https://sentriora.netlify.app/methodology/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sentriora",
+      "url": "https://sentriora.netlify.app/"
+    }
+  }
+  </script>
   <style>
     .olympus-viz {
       background: var(--midnight);
@@ -30,27 +58,26 @@
       position: relative;
     }
 
-    /* Connecting Lines */
-    .viz-lines {
+    /* Connecting Lines - CSS-based responsive lines */
+    .connection-layer {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      z-index: 1;
       pointer-events: none;
+      z-index: 1;
     }
 
-    .line {
-      stroke: var(--electric-cyan);
-      stroke-width: 1;
-      stroke-dasharray: 4 4;
-      opacity: 0.3;
-      animation: dash 10s linear infinite;
+    .connector {
+      position: absolute;
+      background: linear-gradient(180deg, var(--electric-cyan), transparent);
+      width: 2px;
+      opacity: 0.4;
     }
 
-    @keyframes dash {
-      to { stroke-dashoffset: -100; }
+    @media (max-width: 768px) {
+      .connector { display: none; }
     }
 
     .agent-node {
@@ -126,7 +153,29 @@
         width: 100%;
         max-width: 340px;
       }
-      .viz-lines { display: none; }
+    }
+
+    /* SVG fallback for connections */
+    .connections-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .connections-svg path {
+      stroke: var(--electric-cyan);
+      stroke-width: 1.5;
+      stroke-dasharray: 6 6;
+      opacity: 0.35;
+      fill: none;
+    }
+
+    @media (max-width: 768px) {
+      .connections-svg { display: none; }
     }
   </style>
 </head>
@@ -161,32 +210,10 @@
       </div>
 
       <div class="olympus-viz">
-        <!-- SVG Connecting Lines -->
-        <svg class="viz-lines" aria-hidden="true">
-          <path class="line" d="M 400 150 L 250 350" />
-          <path class="line" d="M 400 150 L 550 350" />
-          <defs>
-            <script>
-              // Update SVG paths on resize
-              window.addEventListener('resize', () => {
-                const zeus = document.getElementById('zeus-node');
-                const athena = document.getElementById('athena-node');
-                const heph = document.getElementById('heph-node');
-                const svg = document.querySelector('.viz-lines');
-                if (zeus && athena && heph && svg) {
-                  const rect = svg.getBoundingClientRect();
-                  const z = zeus.getBoundingClientRect();
-                  const a = athena.getBoundingClientRect();
-                  const h = heph.getBoundingClientRect();
-
-                  const lines = svg.querySelectorAll('.line');
-                  lines[0].setAttribute('d', `M ${z.left + z.width/2 - rect.left} ${z.bottom - rect.top} L ${a.left + a.width/2 - rect.left} ${a.top - rect.top}`);
-                  lines[1].setAttribute('d', `M ${z.left + z.width/2 - rect.left} ${z.bottom - rect.top} L ${h.left + h.width/2 - rect.left} ${h.top - rect.top}`);
-                }
-              });
-              window.dispatchEvent(new Event('resize'));
-            </script>
-          </defs>
+        <!-- SVG Connections -->
+        <svg class="connections-svg" aria-hidden="true" id="connections-svg">
+          <path id="conn-athena" d="M 400 150 L 250 350" />
+          <path id="conn-heph" d="M 400 150 L 550 350" />
         </svg>
 
         <div class="viz-container">
@@ -272,26 +299,33 @@
   </footer>
 
   <script>
-    // Update SVG paths on load and resize
-    function updateLines() {
+    // Update SVG connections on load and resize
+    function updateConnections() {
       const zeus = document.getElementById('zeus-node');
       const athena = document.getElementById('athena-node');
       const heph = document.getElementById('heph-node');
-      const svg = document.querySelector('.viz-lines');
+      const svg = document.getElementById('connections-svg');
       if (zeus && athena && heph && svg) {
         const rect = svg.getBoundingClientRect();
         const z = zeus.getBoundingClientRect();
         const a = athena.getBoundingClientRect();
         const h = heph.getBoundingClientRect();
 
-        const lines = svg.querySelectorAll('.line');
-        lines[0].setAttribute('d', `M ${z.left + z.width/2 - rect.left} ${z.bottom - rect.top} L ${a.left + a.width/2 - rect.left} ${a.top - rect.top}`);
-        lines[1].setAttribute('d', `M ${z.left + z.width/2 - rect.left} ${z.bottom - rect.top} L ${h.left + h.width/2 - rect.left} ${h.top - rect.top}`);
+        const connAthena = document.getElementById('conn-athena');
+        const connHeph = document.getElementById('conn-heph');
+
+        if (connAthena) {
+          connAthena.setAttribute('d', `M ${z.left + z.width/2 - rect.left} ${z.bottom - rect.top} L ${a.left + a.width/2 - rect.left} ${a.top - rect.top}`);
+        }
+        if (connHeph) {
+          connHeph.setAttribute('d', `M ${z.left + z.width/2 - rect.left} ${z.bottom - rect.top} L ${h.left + h.width/2 - rect.left} ${h.top - rect.top}`);
+        }
       }
     }
-    window.addEventListener('resize', updateLines);
-    window.addEventListener('load', updateLines);
-    setTimeout(updateLines, 100); // Fallback
+    window.addEventListener('resize', updateConnections);
+    window.addEventListener('load', updateConnections);
+    setTimeout(updateConnections, 100);
+    setTimeout(updateConnections, 500);
   </script>
 </body>
 </html>

@@ -1,0 +1,224 @@
+name: SEO Quality Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  seo-audit:
+    name: SEO Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install beautifulsoup4 lxml
+
+      - name: Run SEO audit
+        run: |
+          python scripts/seo-audit.py
+
+      - name: Check HTML validation
+        run: |
+          # Install html5validator if available, otherwise skip
+          pip install html5validator || echo "html5validator not available, skipping"
+          if command -v html5validator &> /dev/null; then
+            html5validator --root public/ --also-check-css --ignore=JAVA_TOOL_OPTIONS || true
+          fi
+
+  internal-links:
+    name: Internal Link Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install beautifulsoup4 lxml
+
+      - name: Validate internal links
+        run: |
+          python -c "
+import os
+from pathlib import Path
+from bs4 import BeautifulSoup
+
+base_dir = Path('public')
+all_urls = set()
+html_files = list(base_dir.rglob('*.html'))
+
+# Build URL map
+for f in html_files:
+    rel = f.relative_to(base_dir)
+    if rel.name == 'index.html':
+        rel = rel.parent
+    url_path = str(rel).replace('\\\\', '/')
+    if url_path == '.':
+        url_path = '/'
+    elif not url_path.endswith('/') and '.' not in url_path.split('/')[-1]:
+        url_path += '/'
+    all_urls.add('/' + url_path.lstrip('/'))
+
+all_urls.add('/404.html')
+
+broken = 0
+for f in html_files:
+    with open(f, 'r', encoding='utf-8') as fp:
+        soup = BeautifulSoup(fp.read(), 'html.parser')
+    for link in soup.find_all('a', href=True):
+        href = link['href']
+        if href.startswith('#') or href.startswith('mailto:') or href.startswith('tel:') or href.startswith('http'):
+            continue
+        if not href.startswith('/'):
+            href = '/' + href
+        if not href.endswith('/') and '.' not in href.split('/')[-1]:
+            href += '/'
+        if href not in all_urls:
+            print(f'BROKEN LINK: {f} -> {href}')
+            broken += 1
+
+if broken > 0:
+    print(f'\\nFound {broken} broken internal links')
+    exit(1)
+else:
+    print('All internal links valid')
+"
+
+  sitemap-validation:
+    name: Sitemap Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate sitemap.xml
+        run: |
+          python -c "
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sitemap = Path('public/sitemap.xml')
+if not sitemap.exists():
+    print('ERROR: sitemap.xml not found')
+    exit(1)
+
+try:
+    tree = ET.parse(sitemap)
+    root = tree.getroot()
+    urls = root.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url')
+    print(f'Found {len(urls)} URLs in sitemap')
+    for url in urls:
+        loc = url.find('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
+        if loc is not None and loc.text:
+            if not loc.text.startswith('https://sentriora.netlify.app'):
+                print(f'WARNING: URL does not match expected domain: {loc.text}')
+except ET.ParseError as e:
+    print(f'ERROR: Invalid XML in sitemap: {e}')
+    exit(1)
+print('Sitemap validation passed')
+"
+
+  json-ld-validation:
+    name: JSON-LD Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON-LD
+        run: |
+          python -c "
+import json
+import re
+from pathlib import Path
+from bs4 import BeautifulSoup
+
+html_files = list(Path('public').rglob('*.html'))
+errors = 0
+
+for f in html_files:
+    with open(f, 'r', encoding='utf-8') as fp:
+        soup = BeautifulSoup(fp.read(), 'html.parser')
+    scripts = soup.find_all('script', type='application/ld+json')
+    for script in scripts:
+        if script.string:
+            try:
+                json.loads(script.string)
+            except json.JSONDecodeError as e:
+                print(f'ERROR: {f} - Invalid JSON-LD: {e}')
+                errors += 1
+
+if errors > 0:
+    print(f'\\nFound {errors} JSON-LD syntax errors')
+    exit(1)
+else:
+    print('All JSON-LD valid')
+"
+
+  missing-assets:
+    name: Missing Asset Detection
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for missing assets
+        run: |
+          python -c "
+from pathlib import Path
+from bs4 import BeautifulSoup
+
+html_files = list(Path('public').rglob('*.html'))
+missing = 0
+
+for f in html_files:
+    with open(f, 'r', encoding='utf-8') as fp:
+        soup = BeautifulSoup(fp.read(), 'html.parser')
+
+    # Check CSS
+    for link in soup.find_all('link', rel='stylesheet'):
+        href = link.get('href', '')
+        if href and not href.startswith('http') and not href.startswith('//'):
+            asset_path = Path('public') / href.lstrip('/')
+            if not asset_path.exists():
+                print(f'MISSING CSS: {f} -> {href}')
+                missing += 1
+
+    # Check JS
+    for script in soup.find_all('script', src=True):
+        src = script['src']
+        if src and not src.startswith('http') and not src.startswith('//'):
+            asset_path = Path('public') / src.lstrip('/')
+            if not asset_path.exists():
+                print(f'MISSING JS: {f} -> {src}')
+                missing += 1
+
+    # Check images
+    for img in soup.find_all('img', src=True):
+        src = img['src']
+        if src and not src.startswith('http') and not src.startswith('//') and not src.startswith('data:'):
+            asset_path = Path('public') / src.lstrip('/')
+            if not asset_path.exists():
+                print(f'MISSING IMAGE: {f} -> {src}')
+                missing += 1
+
+if missing > 0:
+    print(f'\\nFound {missing} missing assets')
+    exit(1)
+else:
+    print('All referenced assets exist')
+"
