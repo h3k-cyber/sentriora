@@ -58,6 +58,35 @@
       border-radius: 12px;
       border: 1px solid var(--muted-border);
     }
+    .assessment-breakdown {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--muted-border);
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .breakdown-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      background: var(--obsidian);
+      border: 1px solid var(--muted-border);
+      border-radius: 8px;
+    }
+    .breakdown-status {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .breakdown-status.pass { background: var(--emerald); }
+    .breakdown-label { font-size: 0.8rem; color: var(--secondary-text); }
+    .breakdown-value { font-size: 0.8rem; font-weight: 600; color: var(--emerald); }
   </style>
 </head>
 <body>
@@ -101,6 +130,53 @@
         <div class="cert-detail">
           <p class="text-muted" style="font-size: 0.8rem;">Vulnerability Scan</p>
           <p style="color: var(--emerald); font-weight: 600;">0 High / 0 Critical</p>
+        </div>
+      </div>
+
+      <div class="assessment-breakdown">
+        <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">OLYMPUS Assessment Breakdown</h3>
+        <p class="text-muted" style="font-size: 0.8rem; margin-bottom: 1rem;">Each category evaluated by the OLYMPUS multi-agent system</p>
+        <div class="breakdown-grid">
+          <div class="breakdown-item">
+            <span class="breakdown-status pass"></span>
+            <span class="breakdown-label">Domain Ownership (ZEUS)</span>
+            <span class="breakdown-value">Verified</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-status pass"></span>
+            <span class="breakdown-label">Transport Security (HEPHAESTUS)</span>
+            <span class="breakdown-value">Passed</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-status pass"></span>
+            <span class="breakdown-label">Vulnerability Assessment (ATHENA)</span>
+            <span class="breakdown-value">0 High/Critical</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-status pass"></span>
+            <span class="breakdown-label">Security Config (HEPHAESTUS)</span>
+            <span class="breakdown-value">Hardened</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-status pass"></span>
+            <span class="breakdown-label">Independent Validation (ARTEMIS)</span>
+            <span class="breakdown-value">Confirmed</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-status pass"></span>
+            <span class="breakdown-label">Evidence Review (THEMIS)</span>
+            <span class="breakdown-value">Clean</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-status pass"></span>
+            <span class="breakdown-label">Policy Evaluation (AEGIS)</span>
+            <span class="breakdown-value">Eligible</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-status pass"></span>
+            <span class="breakdown-label">Threat Monitoring (ARGUS)</span>
+            <span class="breakdown-value">Enrolled</span>
+          </div>
         </div>
       </div>
 

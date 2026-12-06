@@ -3,10 +3,282 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Security Methodology | Sentriora Multi-Agent Architecture</title>
+  <title>OLYMPUS Architecture | Sentriora Multi-Agent Intelligence System</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="stylesheet" href="/assets/css/components.css">
+  <style>
+    .olympus-viz {
+      position: relative;
+      background: radial-gradient(ellipse at center, var(--deep-navy) 0%, var(--midnight) 70%, var(--obsidian) 100%);
+      border: 1px solid var(--muted-border);
+      border-radius: 24px;
+      padding: 4rem;
+      margin: 3rem auto;
+      max-width: 1000px;
+      overflow: visible;
+    }
+
+    .olympus-center {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .agent-symbol {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      position: relative;
+      border: 2px solid;
+      box-shadow: 0 0 40px rgba(0, 229, 160, 0.15);
+    }
+
+    .agent-symbol::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px solid;
+      opacity: 0.3;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .zeus-symbol {
+      background: linear-gradient(135deg, #00E5A0 0%, #38BDF8 100%);
+      border-color: var(--emerald);
+      box-shadow: 0 0 60px rgba(0, 229, 160, 0.3);
+    }
+    .zeus-symbol::before { border-color: var(--emerald); }
+
+    .zeus-symbol svg { width: 56px; height: 56px; color: var(--obsidian); }
+
+    .agent-orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border: 1px dashed rgba(56, 189, 248, 0.2);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .orbit-1 { width: 280px; height: 280px; animation: rotate 30s linear infinite; }
+    .orbit-2 { width: 420px; height: 420px; animation: rotate 40s linear infinite reverse; }
+    .orbit-3 { width: 560px; height: 560px; animation: rotate 50s linear infinite; }
+
+    @keyframes rotate {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.1); opacity: 0.1; }
+    }
+
+    .agent-node {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 140px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .agent-node:hover { transform: translate(-50%, -50%) scale(1.1); z-index: 20; }
+    .agent-node:hover .agent-connection { opacity: 1; }
+
+    .agent-node .agent-connection {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      width: 2px;
+      height: 50px;
+      background: linear-gradient(180deg, var(--emerald), transparent);
+      transform: translateX(-50%);
+      opacity: 0.3;
+      transition: opacity 0.3s ease;
+    }
+
+    .agent-node .node-core {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .agent-node .node-core::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px solid;
+      opacity: 0.2;
+    }
+
+    .agent-node .node-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--pearl-white);
+      margin-bottom: 0.25rem;
+    }
+
+    .agent-node .node-role {
+      font-size: 0.65rem;
+      color: var(--secondary-text);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .agent-node .node-tooltip {
+      position: absolute;
+      bottom: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      background: var(--elevated-surface);
+      border: 1px solid var(--muted-border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .agent-node:hover .node-tooltip {
+      opacity: 1;
+      visibility: visible;
+      bottom: -90px;
+    }
+
+    .node-tooltip .tooltip-title {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .node-tooltip .tooltip-text {
+      font-size: 0.75rem;
+      color: var(--secondary-text);
+      line-height: 1.5;
+    }
+
+    /* Agent Color Variants */
+    .athena .node-core { background: linear-gradient(135deg, #38BDF8 0%, #06B6D4 100%); border-color: var(--electric-cyan); }
+    .athena .node-core::before { border-color: var(--electric-cyan); }
+    .athena .node-core svg { color: var(--obsidian); }
+    .athena .agent-connection { background: linear-gradient(180deg, var(--electric-cyan), transparent); }
+
+    .hephaestus .node-core { background: linear-gradient(135deg, #F59E0B 0%, #F97316 100%); border-color: #F59E0B; }
+    .hephaestus .node-core::before { border-color: #F59E0B; }
+    .hephaestus .node-core svg { color: var(--obsidian); }
+    .hephaestus .agent-connection { background: linear-gradient(180deg, #F59E0B, transparent); }
+
+    .artemis .node-core { background: linear-gradient(135deg, #A855F7 0%, #D946EF 100%); border-color: #A855F7; }
+    .artemis .node-core::before { border-color: #A855F7; }
+    .artemis .node-core svg { color: white; }
+    .artemis .agent-connection { background: linear-gradient(180deg, #A855F7, transparent); }
+
+    .themis .node-core { background: linear-gradient(135deg, #EC4899 0%, #F472B6 100%); border-color: #EC4899; }
+    .themis .node-core::before { border-color: #EC4899; }
+    .themis .node-core svg { color: white; }
+    .themis .agent-connection { background: linear-gradient(180deg, #EC4899, transparent); }
+
+    .argus .node-core { background: linear-gradient(135deg, #22D3EE 0%, #06B6D4 100%); border-color: #22D3EE; }
+    .argus .node-core::before { border-color: #22D3EE; }
+    .argus .node-core svg { color: var(--obsidian); }
+    .argus .agent-connection { background: linear-gradient(180deg, #22D3EE, transparent); }
+
+    .aegis .node-core { background: linear-gradient(135deg, #84CC16 0%, #65A30D 100%); border-color: #84CC16; }
+    .aegis .node-core::before { border-color: #84CC16; }
+    .aegis .node-core svg { color: var(--obsidian); }
+    .aegis .agent-connection { background: linear-gradient(180deg, #84CC16, transparent); }
+
+    /* Agent Legend */
+    .agent-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--muted-border);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--elevated-surface);
+      border: 1px solid var(--muted-border);
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .legend-item:hover {
+      border-color: var(--electric-cyan);
+      background: var(--midnight);
+    }
+
+    .legend-swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .legend-info h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .legend-info p {
+      font-size: 0.75rem;
+      color: var(--secondary-text);
+    }
+
+    .legend-swatch svg { width: 20px; height: 20px; }
+
+    @media (max-width: 768px) {
+      .olympus-viz { padding: 2rem; }
+      .agent-symbol { width: 80px; height: 80px; }
+      .zeus-symbol svg { width: 40px; height: 40px; }
+      .orbit-1 { width: 200px; height: 200px; }
+      .orbit-2 { width: 300px; height: 300px; }
+      .orbit-3 { width: 400px; height: 400px; }
+      .agent-node { width: 120px; }
+      .agent-node .node-core { width: 60px; height: 60px; }
+      .agent-node .node-tooltip { width: 200px; font-size: 0.7rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .agent-symbol::before,
+      .agent-orbit { animation: none; }
+    }
+  </style>
 </head>
 <body>
   <nav class="nav">
@@ -26,51 +298,251 @@
 
   <header class="hero" style="padding-bottom: 4rem;">
     <div class="container">
-      <h1 class="hero-title">Multi-Agent <span class="text-gradient">Security Intelligence</span></h1>
-      <p class="hero-description">Discover how our specialized AI orchestration engine delivers transparent, evidence-backed security assessments.</p>
+      <span class="hero-tagline" style="background: rgba(0, 229, 160, 0.1); border-color: rgba(0, 229, 160, 0.3);">OLYMPUS Architecture</span>
+      <h1 class="hero-title">OLYMPUS <span class="text-gradient">Multi-Agent Intelligence</span></h1>
+      <p class="hero-description">Sentriora's planned multi-agent security assessment infrastructure. A collaborative network of specialized agents delivering transparent, evidence-backed security evaluations.</p>
     </div>
   </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">The <span class="text-gradient">OLYMPUS</span> System</h2>
+        <p class="text-muted" style="max-width: 700px; margin: 0 auto;">OLYMPUS is Sentriora's branded multi-agent intelligence infrastructure. Each agent has a distinct role in the assessment lifecycle — from orchestration and analysis to independent evaluation and certification policy enforcement.</p>
+      </div>
+
+      <!-- OLYMPUS Visualization -->
+      <div class="olympus-viz" id="olympus-viz">
+        <!-- Orbital paths -->
+        <div class="agent-orbit orbit-1" aria-hidden="true"></div>
+        <div class="agent-orbit orbit-2" aria-hidden="true"></div>
+        <div class="agent-orbit orbit-3" aria-hidden="true"></div>
+
+        <!-- Central ZEUS -->
+        <div class="olympus-center">
+          <div class="agent-symbol zeus-symbol" role="img" aria-label="ZEUS - Central Orchestration Intelligence">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon><line x1="12" y1="22" x2="12" y2="12"></line></svg>
+          </div>
+          <h3 style="font-size: 1.5rem; margin-bottom: 0.25rem;">ZEUS</h3>
+          <p class="text-muted" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em;">Central Orchestration Intelligence</p>
+        </div>
+
+        <!-- ATHENA - Security Intelligence (orbit 1, angle ~45°) -->
+        <div class="agent-node athena" style="transform: translate(-50%, -50%) rotate(45deg) translateX(140px) rotate(-45deg);" role="group" aria-label="ATHENA - Security Intelligence">
+          <div class="agent-connection"></div>
+          <div class="node-core" role="img" aria-label="ATHENA">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+          </div>
+          <div class="node-label">ATHENA</div>
+          <div class="node-role">Security Intelligence</div>
+          <div class="node-tooltip">
+            <div class="tooltip-title">ATHENA — Security Intelligence</div>
+            <div class="tooltip-text">Specializes in security reasoning, risk analysis, evidence interpretation, and actionable remediation recommendations.</div>
+          </div>
+        </div>
+
+        <!-- HEPHAESTUS - Technical Intelligence (orbit 1, angle ~135°) -->
+        <div class="agent-node hephaestus" style="transform: translate(-50%, -50%) rotate(135deg) translateX(140px) rotate(-135deg);" role="group" aria-label="HEPHAESTUS - Technical Intelligence">
+          <div class="agent-connection"></div>
+          <div class="node-core" role="img" aria-label="HEPHAESTUS">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
+          </div>
+          <div class="node-label">HEPHAESTUS</div>
+          <div class="node-role">Technical Intelligence</div>
+          <div class="node-tooltip">
+            <div class="tooltip-title">HEPHAESTUS — Technical Intelligence</div>
+            <div class="tooltip-text">Specializes in technical analysis, configuration review, engineering support, and technical verification.</div>
+          </div>
+        </div>
+
+        <!-- ARTEMIS - Independent Evaluation (orbit 2, angle ~-45°) -->
+        <div class="agent-node artemis" style="transform: translate(-50%, -50%) rotate(-45deg) translateX(210px) rotate(45deg);" role="group" aria-label="ARTEMIS - Independent Security Evaluation">
+          <div class="agent-connection"></div>
+          <div class="node-core" role="img" aria-label="ARTEMIS">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          </div>
+          <div class="node-label">ARTEMIS</div>
+          <div class="node-role">Independent Evaluation</div>
+          <div class="node-tooltip">
+            <div class="tooltip-title">ARTEMIS — Independent Security Evaluation</div>
+            <div class="tooltip-text">Conducts authorized, controlled, non-destructive security evaluations and verifies assessment requirements independently.</div>
+          </div>
+        </div>
+
+        <!-- THEMIS - Evidence Supervisor (orbit 2, angle ~-135°) -->
+        <div class="agent-node themis" style="transform: translate(-50%, -50%) rotate(-135deg) translateX(210px) rotate(135deg);" role="group" aria-label="THEMIS - Evidence and Quality Supervisor">
+          <div class="agent-connection"></div>
+          <div class="node-core" role="img" aria-label="THEMIS">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10V6a2 2 0 0 0-2-2h-5a2 2 0 0 0-2 2v4"></path><path d="M3 10v10a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-4"></path><path d="M12 3v4"></path><path d="M12 17v4"></path></svg>
+          </div>
+          <div class="node-label">THEMIS</div>
+          <div class="node-role">Evidence Supervisor</div>
+          <div class="node-tooltip">
+            <div class="tooltip-title">THEMIS — Evidence & Quality Supervisor</div>
+            <div class="tooltip-text">Reviews evidence, identifies unsupported conclusions, flags inconclusive findings, and helps reduce false positives through structured verification.</div>
+          </div>
+        </div>
+
+        <!-- ARGUS - Emerging Threat Intelligence (orbit 3, angle ~90°) -->
+        <div class="agent-node argus" style="transform: translate(-50%, -50%) rotate(90deg) translateX(280px) rotate(-90deg);" role="group" aria-label="ARGUS - Emerging Threat Intelligence">
+          <div class="agent-connection"></div>
+          <div class="node-core" role="img" aria-label="ARGUS">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline><circle cx="12" cy="12" r="3"></circle></svg>
+          </div>
+          <div class="node-label">ARGUS</div>
+          <div class="node-role">Threat Intelligence</div>
+          <div class="node-tooltip">
+            <div class="tooltip-title">ARGUS — Emerging Threat Intelligence</div>
+            <div class="tooltip-text">Reviews emerging vulnerabilities and security advisories to identify risks relevant to assessed websites and trigger authorized reassessments.</div>
+          </div>
+        </div>
+
+        <!-- AEGIS - Certification Policy Engine (orbit 3, angle ~-90°) -->
+        <div class="agent-node aegis" style="transform: translate(-50%, -50%) rotate(-90deg) translateX(280px) rotate(90deg);" role="group" aria-label="AEGIS - Certification Policy Engine">
+          <div class="agent-connection"></div>
+          <div class="node-core" role="img" aria-label="AEGIS">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><rect x="9" y="12" width="6" height="6"></rect></svg>
+          </div>
+          <div class="node-label">AEGIS</div>
+          <div class="node-role">Policy Engine</div>
+          <div class="node-tooltip">
+            <div class="tooltip-title">AEGIS — Certification Policy Engine</div>
+            <div class="tooltip-text">Deterministic policy engine that applies defined eligibility requirements and determines certification status based on verified evidence and mandatory criteria.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Legend -->
+      <div class="agent-legend" role="list" aria-label="OLYMPUS Agent Directory">
+        <div class="legend-item" role="listitem">
+          <div class="legend-swatch zeus-symbol" style="width: 40px; height: 40px; box-shadow: 0 0 20px rgba(0, 229, 160, 0.3);">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon><line x1="12" y1="22" x2="12" y2="12"></line></svg>
+          </div>
+          <div class="legend-info">
+            <h4>ZEUS</h4>
+            <p>Central Orchestration Intelligence</p>
+          </div>
+        </div>
+
+        <div class="legend-item" role="listitem">
+          <div class="legend-swatch" style="background: linear-gradient(135deg, #38BDF8 0%, #06B6D4 100%);">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+          </div>
+          <div class="legend-info">
+            <h4>ATHENA</h4>
+            <p>Security Intelligence</p>
+          </div>
+        </div>
+
+        <div class="legend-item" role="listitem">
+          <div class="legend-swatch" style="background: linear-gradient(135deg, #F59E0B 0%, #F97316 100%);">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
+          </div>
+          <div class="legend-info">
+            <h4>HEPHAESTUS</h4>
+            <p>Technical Intelligence</p>
+          </div>
+        </div>
+
+        <div class="legend-item" role="listitem">
+          <div class="legend-swatch" style="background: linear-gradient(135deg, #A855F7 0%, #D946EF 100%);">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          </div>
+          <div class="legend-info">
+            <h4>ARTEMIS</h4>
+            <p>Independent Evaluation</p>
+          </div>
+        </div>
+
+        <div class="legend-item" role="listitem">
+          <div class="legend-swatch" style="background: linear-gradient(135deg, #EC4899 0%, #F472B6 100%);">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10V6a2 2 0 0 0-2-2h-5a2 2 0 0 0-2 2v4"></path><path d="M3 10v10a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-4"></path><path d="M12 3v4"></path><path d="M12 17v4"></path></svg>
+          </div>
+          <div class="legend-info">
+            <h4>THEMIS</h4>
+            <p>Evidence Supervisor</p>
+          </div>
+        </div>
+
+        <div class="legend-item" role="listitem">
+          <div class="legend-swatch" style="background: linear-gradient(135deg, #22D3EE 0%, #06B6D4 100%);">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline><circle cx="12" cy="12" r="3"></circle></svg>
+          </div>
+          <div class="legend-info">
+            <h4>ARGUS</h4>
+            <p>Threat Intelligence</p>
+          </div>
+        </div>
+
+        <div class="legend-item" role="listitem">
+          <div class="legend-swatch" style="background: linear-gradient(135deg, #84CC16 0%, #65A30D 100%);">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><rect x="9" y="12" width="6" height="6"></rect></svg>
+          </div>
+          <div class="legend-info">
+            <h4>AEGIS</h4>
+            <p>Certification Policy Engine (Deterministic)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="section" style="background: var(--midnight);">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">The Agent Architecture</h2>
-        <p class="text-muted">A collaborative network of specialized intelligence components working together.</p>
+        <h2 class="section-title">Assessment <span class="text-gradient">Workflow</span></h2>
       </div>
 
-      <div class="bento-grid" style="grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto;">
-        <div class="bento-item">
-          <h3 class="bento-title" style="color: var(--emerald);">HERMES</h3>
-          <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1rem;">Main Orchestrator</p>
-          <p class="bento-text">Coordinates approved assessment workflows, interprets scope limits, assigns tasks to specialist agents, and aggregates evidence into final reports.</p>
-        </div>
+      <div style="max-width: 900px; margin: 0 auto;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+          <div style="background: var(--elevated-surface); border: 1px solid var(--muted-border); border-radius: 16px; padding: 2rem; position: relative;">
+            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--emerald), var(--electric-cyan)); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-weight: 800; color: var(--obsidian);">01</div>
+            <h3 style="margin-bottom: 0.5rem;">Customer Request</h3>
+            <p class="text-muted" style="font-size: 0.9rem;">Customer submits assessment request with explicit authorization and scope definition.</p>
+          </div>
 
-        <div class="bento-item">
-          <h3 class="bento-title" style="color: var(--electric-cyan);">CLAUDE</h3>
-          <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1rem;">Security Intelligence</p>
-          <p class="bento-text">Performs deep security reasoning, risk classification, vulnerability pattern analysis, and actionable remediation guidance.</p>
-        </div>
+          <div style="background: var(--elevated-surface); border: 1px solid var(--muted-border); border-radius: 16px; padding: 2rem; position: relative;">
+            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--emerald), var(--electric-cyan)); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-weight: 800; color: var(--obsidian);">02</div>
+            <h3 style="margin-bottom: 0.5rem;">ZEUS Orchestration</h3>
+            <p class="text-muted" style="font-size: 0.9rem;">Central orchestrator interprets scope, coordinates workflow, and assigns tasks to specialist agents.</p>
+          </div>
 
-        <div class="bento-item">
-          <h3 class="bento-title">CODEX</h3>
-          <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1rem;">Technical Intelligence</p>
-          <p class="bento-text">Provides technical analysis, implementation support, configuration review, and precise engineering quality assurance.</p>
-        </div>
+          <div style="background: var(--elevated-surface); border: 1px solid var(--muted-border); border-radius: 16px; padding: 2rem; position: relative;">
+            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--emerald), var(--electric-cyan)); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-weight: 800; color: var(--obsidian);">03</div>
+            <h3 style="margin-bottom: 0.5rem;">Specialist Analysis</h3>
+            <p class="text-muted" style="font-size: 0.9rem;">ATHENA (security reasoning) and HEPHAESTUS (technical analysis) conduct parallel assessments.</p>
+          </div>
 
-        <div class="bento-item">
-          <h3 class="bento-title">SUPERVISOR AGENT</h3>
-          <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 1rem;">Quality Control & Anti-Hallucination</p>
-          <p class="bento-text">Reviews findings against evidence, flags unsupported conclusions, and ensures no false positives reach the customer report.</p>
+          <div style="background: var(--elevated-surface); border: 1px solid var(--muted-border); border-radius: 16px; padding: 2rem; position: relative;">
+            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--emerald), var(--electric-cyan)); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-weight: 800; color: var(--obsidian);">04</div>
+            <h3 style="margin-bottom: 0.5rem;">Evidence Verification</h3>
+            <p class="text-muted" style="font-size: 0.9rem;">THEMIS reviews evidence, flags unsupported conclusions, and validates findings.</p>
+          </div>
+
+          <div style="background: var(--elevated-surface); border: 1px solid var(--muted-border); border-radius: 16px; padding: 2rem; position: relative;">
+            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--emerald), var(--electric-cyan)); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-weight: 800; color: var(--obsidian);">05</div>
+            <h3 style="margin-bottom: 0.5rem;">Independent Evaluation</h3>
+            <p class="text-muted" style="font-size: 0.9rem;">ARTEMIS performs bounded, non-destructive verification of assessment requirements.</p>
+          </div>
+
+          <div style="background: var(--elevated-surface); border: 1px solid var(--muted-border); border-radius: 16px; padding: 2rem; position: relative;">
+            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--emerald), var(--electric-cyan)); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-weight: 800; color: var(--obsidian);">06</div>
+            <h3 style="margin-bottom: 0.5rem;">Policy Decision</h3>
+            <p class="text-muted" style="font-size: 0.9rem;">AEGIS applies deterministic eligibility rules to determine certification outcome.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container" style="text-align: center;">
+    <div class="container" style="text-align: center; max-width: 800px;">
       <h2 class="section-title">Verification Policy</h2>
-      <p class="text-muted" style="max-width: 700px; margin: 0 auto 3rem;">
+      <p class="text-muted" style="max-width: 700px; margin: 0 auto 2rem;">
         "AI-generated conclusions alone are not sufficient for certification. Assessment decisions must be supported by verifiable evidence and defined eligibility requirements."
+      </p>
+      <p class="text-muted" style="margin-bottom: 3rem; font-size: 0.9rem;">
+        OLYMPUS is planned infrastructure currently in pre-launch development. Agent roles and workflows represent the intended architecture. Sentriora uses third-party foundation models within its branded agent identities. We do not claim to have developed our own foundation models.
       </p>
       <a href="/register/" class="btn btn-primary">Join Early Access</a>
     </div>
@@ -81,5 +553,53 @@
       <p class="text-muted" style="font-size: 0.85rem;">&copy; 2026 Sentriora. All rights reserved.</p>
     </div>
   </footer>
+
+  <script>
+    // OLYMPUS Visualization Interactions
+    document.addEventListener('DOMContentLoaded', () => {
+      const viz = document.getElementById('olympus-viz');
+      if (!viz) return;
+
+      // Pause animations on hover for better tooltip reading
+      const nodes = viz.querySelectorAll('.agent-node');
+      nodes.forEach(node => {
+        node.addEventListener('mouseenter', () => {
+          const orbits = viz.querySelectorAll('.agent-orbit');
+          orbits.forEach(o => o.style.animationPlayState = 'paused');
+        });
+        node.addEventListener('mouseleave', () => {
+          const orbits = viz.querySelectorAll('.agent-orbit');
+          orbits.forEach(o => o.style.animationPlayState = 'running');
+        });
+      });
+
+      // Keyboard accessibility for nodes
+      nodes.forEach(node => {
+        node.setAttribute('tabindex', '0');
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            node.click();
+          }
+        });
+        node.addEventListener('focus', () => {
+          const orbits = viz.querySelectorAll('.agent-orbit');
+          orbits.forEach(o => o.style.animationPlayState = 'paused');
+        });
+        node.addEventListener('blur', () => {
+          const orbits = viz.querySelectorAll('.agent-orbit');
+          orbits.forEach(o => o.style.animationPlayState = 'running');
+        });
+      });
+
+      // Respect reduced motion
+      const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (mediaQuery.matches) {
+        const orbits = viz.querySelectorAll('.agent-orbit');
+        const pulse = viz.querySelector('.agent-symbol::before');
+        orbits.forEach(o => o.style.animation = 'none');
+      }
+    });
+  </script>
 </body>
 </html>
