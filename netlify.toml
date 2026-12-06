@@ -1,0 +1,18 @@
+[build]
+  publish = "public"
+
+# Netlify Configuration for Sentriora Pre-Launch Website
+# Static site with Netlify Forms
+
+# No build command needed for static deployment
+# [build]
+#   command = ""
+
+# Ensure form detection works
+# Forms are automatically detected in public/ directory
+
+# Pretty URLs (optional)
+# [[redirects]]
+#   from = "/registered"
+#   to = "/registered/"
+#   status = 200
