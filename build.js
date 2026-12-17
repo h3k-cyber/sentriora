@@ -23,5 +23,3 @@ const output = template
 fs.writeFileSync(configPath, output);
 
 console.log('Supabase config injected successfully');
-console.log('URL:', supabaseUrl);
-console.log('Anon key:', supabaseAnonKey.substring(0, 20) + '...');
