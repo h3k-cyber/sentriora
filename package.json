@@ -5,9 +5,12 @@
   "description": "Sentriora pre-launch website with Supabase Auth integration",
   "scripts": {
     "build": "node build.js",
-    "dev": "echo 'Use: python -m http.server 8000 --directory public'"
+    "dev": "echo 'Use: python -m http.server 8000 --directory public'",
+    "test:build": "node build.js && echo 'Build successful'"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0"
+  },
   "devDependencies": {},
   "engines": {
     "node": ">=18.0.0"

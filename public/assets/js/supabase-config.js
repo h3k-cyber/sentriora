@@ -3,8 +3,8 @@
 // NEVER commit actual credentials - they are injected at build time
 
 const SUPABASE_CONFIG = {
-  url: '__SUPABASE_URL__',
-  anonKey: '__SUPABASE_ANON_KEY__'
+  url: 'https://test.supabase.co',
+  anonKey: 'test-key'
 };
 
 window.SUPABASE_CONFIG = SUPABASE_CONFIG;

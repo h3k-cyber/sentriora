@@ -19,6 +19,12 @@
     X-Frame-Options = "DENY"
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://sentriora-backend.netlify.app https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 
+# Cache static assets - SHORTER cache for config files
+[[headers]]
+  for = "/assets/js/supabase-config.js"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
 # Cache static assets
 [[headers]]
   for = "/assets/*"
@@ -79,3 +85,7 @@
   from = "/verify/demo"
   to = "/verify/demo/"
   status = 200
+
+# Exclude supabase-config.js from secrets scanning (public config, not a secret)
+[secrets_scan]
+  omit_paths = ["public/assets/js/supabase-config.js"]

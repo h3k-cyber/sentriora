@@ -21,5 +21,3 @@ const output = template
   .replace('__SUPABASE_ANON_KEY__', supabaseAnonKey);
 
 fs.writeFileSync(configPath, output);
-
-console.log('Supabase config injected successfully');
