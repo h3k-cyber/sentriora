@@ -116,6 +116,21 @@
         </div>
 
         <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-input" type="password" id="password" name="password" required placeholder="Create a password (min 8 chars)" autocomplete="new-password" minlength="8">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="confirm-password">Confirm Password</label>
+          <input class="form-input" type="password" id="confirm-password" name="confirmPassword" required placeholder="Confirm password" autocomplete="new-password" minlength="8">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="business-name">Business Name</label>
+          <input class="form-input" type="text" id="business-name" name="business" required placeholder="Acme Inc." autocomplete="organization">
+        </div>
+
+        <div class="form-group">
           <label class="form-label" for="website">Website URL</label>
           <input class="form-input" type="url" id="website" name="website" required placeholder="https://example.com" autocomplete="url">
         </div>
@@ -149,39 +164,57 @@
     </div>
   </footer>
 
-  <script>
-    const API_BASE = 'https://sentriora-backend.netlify.app/.netlify/functions';
+  <script type="module">
+    import { SentrioraAuth } from '/assets/js/supabase-auth.js';
 
-    document.getElementById('early-access-form').addEventListener('submit', async (e) => {
+    const form = document.getElementById('early-access-form');
+    const btn = form.querySelector('.btn-submit');
+    const errorEl = document.getElementById('error-message');
+    const successEl = document.getElementById('success-message');
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const form = e.target;
-      const btn = form.querySelector('.btn-submit');
-      const errorEl = document.getElementById('error-message');
-      const successEl = document.getElementById('success-message');
+      errorEl.classList.remove('visible');
+      errorEl.textContent = '';
+      successEl.classList.remove('visible');
+      successEl.textContent = '';
 
       btn.disabled = true;
-      btn.textContent = 'Submitting...';
-      errorEl.classList.remove('visible');
-      successEl.classList.remove('visible');
+      btn.textContent = 'Creating account...';
 
       const formData = new FormData(form);
       const data = Object.fromEntries(formData.entries());
 
+      // Validate passwords match
+      if (data.password !== data.confirmPassword) {
+        errorEl.textContent = 'Passwords do not match';
+        errorEl.classList.add('visible');
+        btn.disabled = false;
+        btn.textContent = 'Register Interest';
+        return;
+      }
+
+      if (data.password.length < 8) {
+        errorEl.textContent = 'Password must be at least 8 characters';
+        errorEl.classList.add('visible');
+        btn.disabled = false;
+        btn.textContent = 'Register Interest';
+        return;
+      }
+
       try {
-        const response = await fetch(`${API_BASE}/enterprise-enquiry`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
+        // Sign up with Supabase Auth
+        const metadata = {
+          full_name: data.name,
+          business: data.business,
+          website: data.website,
+          business_type: data.type
+        };
 
-        const result = await response.json();
-
-        if (!response.ok) {
-          throw new Error(result.error || 'Registration failed');
-        }
+        const result = await SentrioraAuth.signUp(data.email, data.password, metadata);
 
         form.reset();
-        successEl.textContent = result.message || 'Successfully registered! Our team will contact you.';
+        successEl.textContent = 'Account created! Please check your email to verify your account. Our team will contact you about early access.';
         successEl.classList.add('visible');
       } catch (err) {
         errorEl.textContent = err.message || 'Registration failed. Please try again.';

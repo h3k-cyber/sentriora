@@ -117,36 +117,27 @@
     </div>
   </footer>
 
-  <script>
-    const API_BASE = 'https://sentriora-backend.netlify.app/.netlify/functions';
+  <script type="module">
+    import { SentrioraAuth } from '/assets/js/supabase-auth.js';
 
-    document.getElementById('login-form').addEventListener('submit', async (e) => {
+    const form = document.getElementById('login-form');
+    const btn = form.querySelector('.btn-submit');
+    const errorEl = document.getElementById('error-message');
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const form = e.target;
-      const btn = form.querySelector('.btn-submit');
-      const errorEl = document.getElementById('error-message');
+      errorEl.classList.remove('visible');
+      errorEl.textContent = '';
 
       btn.disabled = true;
       btn.textContent = 'Signing in...';
-      errorEl.classList.remove('visible');
 
       const email = form.email.value.trim();
       const password = form.password.value;
 
       try {
-        const response = await fetch(`${API_BASE}/auth`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'signin', email, password })
-        });
+        const result = await SentrioraAuth.signIn(email, password);
 
-        const result = await response.json();
-
-        if (!response.ok) {
-          throw new Error(result.error || 'Sign in failed');
-        }
-
-        // Store session
         if (result.session) {
           sessionStorage.setItem('sentriora_session', JSON.stringify(result.session));
         }
