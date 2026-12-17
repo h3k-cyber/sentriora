@@ -1,18 +1,18 @@
-# Supabase Configuration for Sentriora Frontend
-# Copy this file to supabase-config.js and replace with your actual values
-# NEVER commit the actual supabase-config.js with real credentials
+// Supabase Configuration for Sentriora Frontend
+// Uses the project URL and publishable key from Supabase Dashboard
+// NEVER commit secret keys to this file - only the public anon/publishable key
 
 // Supabase Configuration
-// Get these from your Supabase project dashboard:
-// Settings > API > Project URL and API Keys
+// Project URL from Supabase Dashboard > Settings > API
+// Publishable key from Supabase Dashboard > Settings > API
 
 const SUPABASE_CONFIG = {
   // Project URL from Supabase Dashboard > Settings > API
-  url: 'https://your-project-ref.supabase.co',
+  url: 'https://wwwtxnijkksfmudyprsn.supabase.co',
 
-  // Public anon key from Supabase Dashboard > Settings > API
-  // This key is safe to use in the browser
-  anonKey: 'your-anon-key-here'
+  // Public publishable key from Supabase Dashboard > Settings > API
+  // This key is safe to use in the browser (RLS policies protect data)
+  anonKey: 'sb_publishable__bdMbIfPF6gNynXmh8jICA_rteQMPk8'
 };
 
 // Export for use in other modules
