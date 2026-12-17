@@ -323,9 +323,11 @@
       });
     });
 
+    // Backend API base URL
+    const API_BASE = 'https://sentriora-backend.netlify.app/.netlify/functions';
+
     // Form submission handlers
-    function handleFormSubmit(formId, successId, errorId, endpoint) {
-      const form = document.getElementById(formId);
+    async function handleFormSubmit(form, successId, errorId, endpoint) {
       const successEl = document.getElementById(successId);
       const errorEl = document.getElementById(errorId);
       const btn = form.querySelector('.btn-submit');
@@ -342,21 +344,45 @@
         const formData = new FormData(form);
         const data = Object.fromEntries(formData.entries());
 
-        // Simulated submission - replace with actual API call to Netlify Function / Supabase
-        await new Promise(r => setTimeout(r, 1500));
+        try {
+          const response = await fetch(`${API_BASE}${endpoint}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
 
-        // Demo: always succeed
-        form.reset();
-        successEl.textContent = 'Request submitted successfully! Our team will review and contact you.';
-        successEl.classList.add('visible');
+          const result = await response.json();
+
+          if (!response.ok) {
+            throw new Error(result.error || 'Submission failed');
+          }
+
+          form.reset();
+          successEl.textContent = result.message || 'Request submitted successfully! Our team will review and contact you.';
+          successEl.classList.add('visible');
+        } catch (err) {
+          errorEl.textContent = err.message || 'Submission failed. Please try again.';
+          errorEl.classList.add('visible');
+        }
 
         btn.disabled = false;
-        btn.textContent = formId === 'metis-form' ? 'Submit Beta Request' : 'Submit Enquiry';
+        btn.textContent = form.id === 'metis-form' ? 'Submit Beta Request' : 'Submit Enquiry';
       });
     }
 
-    handleFormSubmit('metis-form', 'metis-success', 'metis-error', '/api/metis-beta');
-    handleFormSubmit('enterprise-form', 'enterprise-success', 'enterprise-error', '/api/enterprise-enquiry');
+    handleFormSubmit(
+      document.getElementById('metis-form'),
+      'metis-success',
+      'metis-error',
+      '/metis-beta'
+    );
+
+    handleFormSubmit(
+      document.getElementById('enterprise-form'),
+      'enterprise-success',
+      'enterprise-error',
+      '/enterprise-enquiry'
+    );
   </script>
 </body>
 </html>

@@ -71,6 +71,11 @@
     .form-checkbox input { margin-top: 0.2rem; }
     .hidden { display: none; }
     .btn-submit { width: 100%; border: none; }
+    .error-message { display: none; padding: 0.75rem; background: rgba(239, 68, 68, 0.1); border: 1px solid #EF4444; border-radius: 8px; color: #EF4444; font-size: 0.85rem; margin-bottom: 1rem; }
+    .error-message.visible { display: block; }
+    .success-message { display: none; text-align: center; padding: 2rem; background: rgba(0, 229, 160, 0.1); border: 1px solid var(--emerald); border-radius: 12px; color: var(--emerald); }
+    .success-message.visible { display: block; }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -91,36 +96,28 @@
         <p>Registration for Sentriora pre-launch. No payment required today.</p>
       </div>
 
-      <form
-        name="early-access"
-        method="POST"
-        action="/registered/"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
-      >
-        <input type="hidden" name="form-name" value="early-access">
-        <p class="hidden">
-          <label>Don't fill this out if you're human: <input name="bot-field"></label>
-        </p>
+      <div class="error-message" id="error-message"></div>
+      <div class="success-message" id="success-message"></div>
 
+      <form id="early-access-form">
         <div class="form-group">
           <label class="form-label" for="full-name">Full Name</label>
-          <input class="form-input" type="text" id="full-name" name="name" required placeholder="Jane Doe">
+          <input class="form-input" type="text" id="full-name" name="name" required placeholder="Jane Doe" autocomplete="name">
         </div>
 
         <div class="form-group">
           <label class="form-label" for="business-name">Business Name</label>
-          <input class="form-input" type="text" id="business-name" name="business" required placeholder="Acme Inc.">
+          <input class="form-input" type="text" id="business-name" name="business" required placeholder="Acme Inc." autocomplete="organization">
         </div>
 
         <div class="form-group">
           <label class="form-label" for="email">Business Email</label>
-          <input class="form-input" type="email" id="email" name="email" required placeholder="jane@acme.com">
+          <input class="form-input" type="email" id="email" name="email" required placeholder="jane@company.com" autocomplete="email">
         </div>
 
         <div class="form-group">
           <label class="form-label" for="website">Website URL</label>
-          <input class="form-input" type="url" id="website" name="website" required placeholder="https://example.com">
+          <input class="form-input" type="url" id="website" name="website" required placeholder="https://example.com" autocomplete="url">
         </div>
 
         <div class="form-group">
@@ -151,5 +148,49 @@
       <p class="text-muted" style="font-size: 0.85rem;">&copy; 2026 Sentriora. All rights reserved.</p>
     </div>
   </footer>
+
+  <script>
+    const API_BASE = 'https://sentriora-backend.netlify.app/.netlify/functions';
+
+    document.getElementById('early-access-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('.btn-submit');
+      const errorEl = document.getElementById('error-message');
+      const successEl = document.getElementById('success-message');
+
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      errorEl.classList.remove('visible');
+      successEl.classList.remove('visible');
+
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      try {
+        const response = await fetch(`${API_BASE}/enterprise-enquiry`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || 'Registration failed');
+        }
+
+        form.reset();
+        successEl.textContent = result.message || 'Successfully registered! Our team will contact you.';
+        successEl.classList.add('visible');
+      } catch (err) {
+        errorEl.textContent = err.message || 'Registration failed. Please try again.';
+        errorEl.classList.add('visible');
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Register Interest';
+    });
+  </script>
 </body>
 </html>

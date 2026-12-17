@@ -118,6 +118,8 @@
   </footer>
 
   <script>
+    const API_BASE = 'https://sentriora-backend.netlify.app/.netlify/functions';
+
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const form = e.target;
@@ -131,16 +133,27 @@
       const email = form.email.value.trim();
       const password = form.password.value;
 
-      // Simulated auth - replace with Supabase auth call
-      await new Promise(r => setTimeout(r, 1500));
+      try {
+        const response = await fetch(`${API_BASE}/auth`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'signin', email, password })
+        });
 
-      // Demo: any email/password works for demo
-      if (email && password) {
-        // Store session indicator
-        sessionStorage.setItem('sentriora_auth', 'demo');
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || 'Sign in failed');
+        }
+
+        // Store session
+        if (result.session) {
+          sessionStorage.setItem('sentriora_session', JSON.stringify(result.session));
+        }
+
         window.location.href = '/account/';
-      } else {
-        errorEl.textContent = 'Please enter both email and password';
+      } catch (err) {
+        errorEl.textContent = err.message || 'Sign in failed. Please try again.';
         errorEl.classList.add('visible');
       }
 

@@ -71,6 +71,7 @@
     .detail-label { color: var(--secondary-text); }
     .detail-value { font-weight: 600; }
     .disclaimer { margin-top: 2rem; font-size: 0.75rem; color: var(--secondary-text); text-align: center; }
+    .loading { display: none; text-align: center; color: var(--electric-cyan); margin-top: 1rem; }
   </style>
 </head>
 <body>
@@ -105,6 +106,8 @@
           </div>
           <button type="submit" class="btn btn-primary btn-verify">Verify Badge</button>
         </form>
+
+        <div class="loading" id="loading">Verifying...</div>
 
         <a href="/verify/demo/" class="demo-link">View demonstration page →</a>
 
@@ -173,46 +176,64 @@
   </footer>
 
   <script>
+    const API_BASE = 'https://sentriora-backend.netlify.app/.netlify/functions';
+
     document.getElementById('verify-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const domain = document.getElementById('domain').value.trim().toLowerCase();
       if (!domain) return;
 
-      // Demo data - replace with actual API call
-      const demoData = {
-        'example.com': { status: 'certified', certId: 'SEN-2026-ABC123', validUntil: '2026-12-31', lastReassess: '2026-12-15', scope: 'Full domain + subdomains' },
-        'demo.sentriora.net': { status: 'certified', certId: 'SEN-2026-DEF456', validUntil: '2027-01-15', lastReassess: '2026-12-10', scope: 'Subdomain only' },
-        'test.com': { status: 'expired', certId: 'SEN-2025-XYZ789', validUntil: '2025-11-30', lastReassess: '2025-11-15', scope: 'Full domain' }
-      };
-
-      const data = demoData[domain];
+      const loadingEl = document.getElementById('loading');
       const card = document.getElementById('result-card');
       const badge = document.getElementById('result-status');
 
-      if (data) {
-        document.getElementById('result-domain').textContent = domain;
-        document.getElementById('result-cert-id').textContent = 'Certification ID: ' + data.certId;
-        document.getElementById('detail-valid').textContent = data.validUntil;
-        document.getElementById('detail-reassess').textContent = 'Weekly (Last: ' + data.lastReassess + ')';
-        document.getElementById('detail-scope').textContent = data.scope;
+      card.style.display = 'none';
+      loadingEl.style.display = 'block';
 
-        badge.textContent = data.status.charAt(0).toUpperCase() + data.status.slice(1);
-        badge.className = 'result-badge badge-' + data.status;
-        document.getElementById('detail-status').textContent = data.status.charAt(0).toUpperCase() + data.status.slice(1);
-        document.getElementById('view-full-report').href = '/verify/' + domain + '/';
-      } else {
-        document.getElementById('result-domain').textContent = domain;
-        document.getElementById('result-cert-id').textContent = 'No certification found';
-        document.getElementById('detail-status').textContent = 'Not certified';
-        document.getElementById('detail-valid').textContent = 'N/A';
-        document.getElementById('detail-reassess').textContent = 'N/A';
-        document.getElementById('detail-scope').textContent = 'N/A';
-        badge.textContent = 'Not Certified';
-        badge.className = 'result-badge badge-not-found';
-        document.getElementById('view-full-report').href = '#';
+      try {
+        const response = await fetch(`${API_BASE}/badge-verify?domain=${encodeURIComponent(domain)}`);
+        const data = await response.json();
+
+        loadingEl.style.display = 'none';
+
+        if (!response.ok) {
+          if (response.status === 404) {
+            document.getElementById('result-domain').textContent = domain;
+            document.getElementById('result-cert-id').textContent = 'No certification found';
+            document.getElementById('detail-status').textContent = 'Not certified';
+            document.getElementById('detail-valid').textContent = 'N/A';
+            document.getElementById('detail-reassess').textContent = 'N/A';
+            document.getElementById('detail-scope').textContent = 'N/A';
+            badge.textContent = 'Not Certified';
+            badge.className = 'result-badge badge-not-found';
+            document.getElementById('view-full-report').href = '#';
+          } else {
+            throw new Error(data.error || 'Verification failed');
+          }
+        } else {
+          document.getElementById('result-domain').textContent = data.domain;
+          document.getElementById('result-cert-id').textContent = 'Certification ID: ' + data.certification_id;
+          document.getElementById('detail-valid').textContent = data.valid_until;
+          document.getElementById('detail-reassess').textContent = data.reassessment_cadence + (data.last_reassessment ? ' (Last: ' + new Date(data.last_reassessment).toLocaleDateString() + ')' : '');
+          document.getElementById('detail-scope').textContent = data.scope;
+
+          const now = new Date();
+          const validUntil = new Date(data.valid_until);
+          const isExpired = now > validUntil;
+          const status = isExpired ? 'expired' : data.status;
+
+          badge.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+          badge.className = 'result-badge badge-' + status;
+          document.getElementById('detail-status').textContent = status.charAt(0).toUpperCase() + status.slice(1);
+          document.getElementById('view-full-report').href = '/verify/' + data.domain + '/';
+        }
+
+        card.style.display = 'block';
+      } catch (err) {
+        loadingEl.style.display = 'none';
+        console.error('Verification error:', err);
+        alert('Verification failed. Please try again.');
       }
-
-      card.style.display = 'block';
     });
   </script>
 </body>
