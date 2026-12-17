@@ -2,17 +2,13 @@
   "name": "sentriora",
   "version": "0.1.0",
   "private": true,
-  "description": "Sentriora pre-launch website with Netlify Functions",
+  "description": "Sentriora pre-launch website with Supabase Auth integration",
   "scripts": {
-    "build": "echo 'Static site - no build step required'",
+    "build": "node build.js",
     "dev": "echo 'Use: python -m http.server 8000 --directory public'"
   },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.39.0"
-  },
-  "devDependencies": {
-    "typescript": "^5.3.0"
-  },
+  "dependencies": {},
+  "devDependencies": {},
   "engines": {
     "node": ">=18.0.0"
   }

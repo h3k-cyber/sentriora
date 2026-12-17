@@ -1,11 +1,12 @@
 [build]
+  command = "npm run build"
   publish = "public"
   functions = "netlify/functions"
 
 # Netlify Configuration for Sentriora
 # Static site with Netlify Functions for backend API
 
-# Build command (optional - for TypeScript compilation if needed)
+# Build command runs node build.js to inject environment variables
 # command = "npm run build"
 
 # Security Headers
