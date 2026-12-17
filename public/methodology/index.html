@@ -3,32 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OLYMPUS Intelligence System | Sentriora Methodology</title>
-  <meta name="description" content="Discover Sentriora's OLYMPUS multi-agent intelligence system. Three specialized agents (ZEUS, ATHENA, HEPHAESTUS) working together for rigorous security assessment.">
+  <title>METIS Methodology | Sentriora Security Platform</title>
+  <meta name="description" content="Discover METIS methodology: AI-powered security workspace with multi-agent analysis, Cortex persistent memory, and customer-provided LLM models for consistent, evidence-backed security assessments.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist+Mono&display=swap" rel="stylesheet">
   <link rel="canonical" href="https://sentriora.netlify.app/methodology/">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="OLYMPUS Intelligence System | Sentriora Methodology">
-  <meta property="og:description" content="Discover Sentriora's OLYMPUS multi-agent intelligence system. Three specialized agents (ZEUS, ATHENA, HEPHAESTUS) working together for rigorous security assessment.">
+  <meta property="og:title" content="METIS Methodology | Sentriora Security Platform">
+  <meta property="og:description" content="AI-powered security workspace with multi-agent analysis, Cortex persistent memory, and customer-provided LLM models for consistent security assessments.">
   <meta property="og:url" content="https://sentriora.netlify.app/methodology/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sentriora.netlify.app/assets/images/og-default.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="OLYMPUS Intelligence System | Sentriora Methodology">
-  <meta name="twitter:description" content="Discover Sentriora's OLYMPUS multi-agent intelligence system. Three specialized agents (ZEUS, ATHENA, HEPHAESTUS) working together for rigorous security assessment.">
+  <meta name="twitter:title" content="METIS Methodology | Sentriora Security Platform">
+  <meta name="twitter:description" content="AI-powered security workspace with multi-agent analysis, Cortex persistent memory, and customer-provided LLM models for consistent security assessments.">
 
   <!-- JSON-LD WebPage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "OLYMPUS Intelligence System | Sentriora Methodology",
-    "description": "Discover Sentriora's OLYMPUS multi-agent intelligence system. Three specialized agents (ZEUS, ATHENA, HEPHAESTUS) working together for rigorous security assessment.",
+    "name": "METIS Methodology | Sentriora Security Platform",
+    "description": "AI-powered security workspace with multi-agent analysis, Cortex persistent memory, and customer-provided LLM models for consistent security assessments.",
     "url": "https://sentriora.netlify.app/methodology/",
     "publisher": {
       "@type": "Organization",
@@ -38,144 +41,67 @@
   }
   </script>
   <style>
-    .olympus-viz {
+    .methodology-viz {
       background: var(--midnight);
       border: 1px solid var(--muted-border);
       border-radius: 24px;
-      padding: 4rem 2rem;
-      margin: 4rem 0;
-      position: relative;
-      overflow: hidden;
+      padding: 3rem 2rem;
+      margin: 3rem 0;
     }
-
     .viz-container {
-      max-width: 800px;
+      max-width: 900px;
       margin: 0 auto;
+    }
+    .architecture-layer {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 4rem;
-      position: relative;
+      gap: 2rem;
     }
-
-    /* Connecting Lines - CSS-based responsive lines */
-    .connection-layer {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .connector {
-      position: absolute;
-      background: linear-gradient(180deg, var(--electric-cyan), transparent);
-      width: 2px;
-      opacity: 0.4;
-    }
-
-    @media (max-width: 768px) {
-      .connector { display: none; }
-    }
-
-    .agent-node {
+    .layer {
       background: var(--elevated-surface);
       border: 1px solid var(--muted-border);
       border-radius: 16px;
       padding: 2rem;
-      width: 300px;
-      text-align: center;
       position: relative;
-      z-index: 10;
-      transition: all 0.3s ease;
     }
-
-    .agent-node:hover {
-      border-color: var(--emerald);
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0, 229, 160, 0.1);
+    .layer-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--muted-border);
     }
-
-    .agent-icon {
-      width: 60px;
-      height: 60px;
+    .layer-icon {
+      width: 48px;
+      height: 48px;
       background: var(--obsidian);
       border: 1px solid var(--muted-border);
-      border-radius: 12px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 1.5rem;
       color: var(--emerald);
     }
-
-    .agent-node:hover .agent-icon {
-      border-color: var(--emerald);
+    .layer-title { font-size: 1.25rem; font-weight: 700; }
+    .layer-subtitle { color: var(--secondary-text); font-size: 0.85rem; }
+    .layer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .capability {
+      background: var(--obsidian);
+      border: 1px solid var(--muted-border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .capability-name { font-weight: 600; margin-bottom: 0.5rem; }
+    .capability-desc { font-size: 0.85rem; color: var(--secondary-text); line-height: 1.5; }
+    .connection-arrow {
+      text-align: center;
       color: var(--electric-cyan);
+      opacity: 0.5;
+      font-size: 1.5rem;
     }
-
-    .agent-name {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin-bottom: 0.5rem;
-      letter-spacing: 0.05em;
-    }
-
-    .agent-role {
-      font-size: 0.8rem;
-      color: var(--secondary-text);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 1rem;
-    }
-
-    .agent-desc {
-      font-size: 0.9rem;
-      color: var(--secondary-text);
-      line-height: 1.5;
-    }
-
-    .specialist-layer {
-      display: flex;
-      gap: 3rem;
-      justify-content: center;
-      width: 100%;
-    }
-
     @media (max-width: 768px) {
-      .specialist-layer {
-        flex-direction: column;
-        align-items: center;
-      }
-      .agent-node {
-        width: 100%;
-        max-width: 340px;
-      }
-    }
-
-    /* SVG fallback for connections */
-    .connections-svg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .connections-svg path {
-      stroke: var(--electric-cyan);
-      stroke-width: 1.5;
-      stroke-dasharray: 6 6;
-      opacity: 0.35;
-      fill: none;
-    }
-
-    @media (max-width: 768px) {
-      .connections-svg { display: none; }
+      .connection-arrow { transform: rotate(90deg); }
     }
   </style>
 </head>
@@ -187,66 +113,128 @@
         <span>SENTRIORA</span>
       </a>
       <ul class="nav-links">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="/certification/" class="nav-link">Certification</a></li>
+        <li><a href="/metis/" class="nav-link">METIS</a></li>
+        <li><a href="/enterprise/" class="nav-link">Enterprise</a></li>
+        <li><a href="/verify/" class="nav-link">Verify Badge</a></li>
         <li><a href="/pricing/" class="nav-link">Pricing</a></li>
-        <li><a href="/register/" class="btn btn-primary">Join Early Access</a></li>
+        <li><a href="/login/" class="btn btn-outline">Login</a></li>
+        <li><a href="/request-access/" class="btn btn-primary">Request Access</a></li>
       </ul>
     </div>
   </nav>
 
   <header class="hero">
     <div class="container">
-      <h1 class="hero-title">The <span class="text-gradient">OLYMPUS</span> Intelligence System</h1>
-      <p class="hero-description">Three specialized agents. One coordinated intelligence system. Discover our planned architecture for rigorous security assessment and technical verification.</p>
+      <div class="hero-tagline" style="background: rgba(0, 229, 160, 0.1); border-color: rgba(0, 229, 160, 0.3);">Product Methodology</div>
+      <h1 class="hero-title">METIS <span class="text-gradient">Methodology</span></h1>
+      <p class="hero-description" style="max-width: 700px; margin: 1rem auto 2rem; font-size: 1.15rem;">How METIS combines multi-agent security analysis, Cortex persistent memory, and customer-controlled LLM models to deliver consistent, evidence-backed security assessments.</p>
+      <a href="/request-access/" class="btn btn-primary">Request Private Beta Access</a>
     </div>
   </header>
 
   <section class="section" style="background: var(--midnight);">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Coordinated <span class="text-gradient">Architecture</span></h2>
-        <p class="text-muted">Three specialized intelligence agents working together through a coordinated architecture designed for rigorous security assessment, evidence analysis, and technical verification.</p>
+        <h2 class="section-title">Architecture <span class="text-gradient">Overview</span></h2>
+        <p class="text-muted">Three-layer architecture for security analysis workflows.</p>
       </div>
 
-      <div class="olympus-viz">
-        <!-- SVG Connections -->
-        <svg class="connections-svg" aria-hidden="true" id="connections-svg">
-          <path id="conn-athena" d="M 400 150 L 250 350" />
-          <path id="conn-heph" d="M 400 150 L 550 350" />
-        </svg>
-
-        <div class="viz-container">
-          <!-- ZEUS -->
-          <div class="agent-node" id="zeus-node">
-            <div class="agent-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+      <div class="methodology-viz">
+        <div class="architecture-layer">
+          <!-- Layer 1: Interface & Workspace -->
+          <div class="layer">
+            <div class="layer-header">
+              <div class="layer-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
+              </div>
+              <div>
+                <div class="layer-title">Security Workspace</div>
+                <div class="layer-subtitle">Analyst interface, evidence review, and report generation</div>
+              </div>
             </div>
-            <div class="agent-name">ZEUS</div>
-            <div class="agent-role">Orchestration Intelligence</div>
-            <p class="agent-desc">Coordinates assessment workflows, assigns tasks to specialist agents, and manages structured evidence aggregation.</p>
+            <div class="layer-content">
+              <div class="capability">
+                <div class="capability-name">Assessment Dashboard</div>
+                <div class="capability-desc">Real-time view of assessment progress, findings, and evidence correlation across all active engagements.</div>
+              </div>
+              <div class="capability">
+                <div class="capability-name">Evidence Workspace</div>
+                <div class="capability-desc">Structured evidence review with finding validation, false positive marking, and team collaboration tools.</div>
+              </div>
+              <div class="capability">
+                <div class="capability-name">Report Generator</div>
+                <div class="capability-desc">Professional security reports with remediation guidance, risk ratings, compliance mappings, and export formats.</div>
+              </div>
+              <div class="capability">
+                <div class="capability-name">Conversation Interface</div>
+                <div class="capability-desc">Chat-based interaction with METIS agents for ad-hoc analysis, threat modeling, and defensive guidance.</div>
+              </div>
+            </div>
           </div>
 
-          <!-- Specialist Layer -->
-          <div class="specialist-layer">
-            <!-- ATHENA -->
-            <div class="agent-node" id="athena-node">
-              <div class="agent-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-              </div>
-              <div class="agent-name">ATHENA</div>
-              <div class="agent-role">Security Intelligence</div>
-              <p class="agent-desc">Specializes in security reasoning, risk classification, evidence analysis, and remediation recommendations.</p>
-            </div>
+          <div class="connection-arrow">⬇</div>
 
-            <!-- HEPHAESTUS -->
-            <div class="agent-node" id="heph-node">
-              <div class="agent-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+          <!-- Layer 2: Intelligence Engine -->
+          <div class="layer">
+            <div class="layer-header">
+              <div class="layer-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
               </div>
-              <div class="agent-name">HEPHAESTUS</div>
-              <div class="agent-role">Technical Intelligence</div>
-              <p class="agent-desc">Specializes in technical analysis, configuration review, engineering support, and technical verification.</p>
+              <div>
+                <div class="layer-title">METIS Intelligence Engine</div>
+                <div class="layer-subtitle">Multi-agent coordinated analysis for security assessments</div>
+              </div>
+            </div>
+            <div class="layer-content">
+              <div class="capability">
+                <div class="capability-name">Orchestration Agent</div>
+                <div class="capability-desc">Coordinates assessment workflows, manages scope, assigns tasks to specialist agents, and aggregates structured evidence.</div>
+              </div>
+              <div class="capability">
+                <div class="capability-name">Security Analysis Agent</div>
+                <div class="capability-desc">Performs vulnerability assessment, risk classification, threat modeling, and remediation recommendation generation.</div>
+              </div>
+              <div class="capability">
+                <div class="capability-name">Technical Analysis Agent</div>
+                <div class="capability-desc">Handles configuration review, code analysis, infrastructure assessment, and engineering verification.</div>
+              </div>
+              <div class="capability">
+                <div class="capability-name">Evidence Correlation</div>
+                <div class="capability-desc">Cross-references findings across agents, identifies attack chains, prioritizes by exploitability, and reduces false positives.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="connection-arrow">⬇</div>
+
+          <!-- Layer 3: Memory & Knowledge -->
+          <div class="layer">
+            <div class="layer-header">
+              <div class="layer-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+              </div>
+              <div>
+                <div class="layer-title">Cortex Memory System</div>
+                <div class="layer-subtitle">Persistent contextual knowledge across sessions and engagements</div>
+              </div>
+            </div>
+            <div class="layer-content">
+              <div class="capability">
+                <div class="capability-name">Assessment Context Retention</div>
+                <div class="capability-desc">Maintains full assessment context across sessions, enabling seamless handoffs and consistent analysis quality.</div>
+              </div>
+              <div class="capability">
+                <div class="capability-name">Evidence Relationship Graphs</div>
+                <div class="capability-desc">Maps relationships between findings, assets, attack paths, and remediation actions for institutional knowledge.</div>
+              </div>
+              <div class="capability">
+                <div class="capability-name">Organizational Knowledge Base</div>
+                <div class="capability-desc">Stores team preferences, standardized procedures, compliance mappings, and historical assessment patterns.</div>
+              </div>
+              <div class="capability">
+                <div class="capability-name">Customer-Provided LLM Models</div>
+                <div class="capability-desc">Supports BYO-model architecture — customers provide their own LLM API keys for data sovereignty and cost control.</div>
+              </div>
             </div>
           </div>
         </div>
@@ -257,26 +245,40 @@
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">System <span class="text-gradient">Processes</span></h2>
-        <p class="text-muted">Rigorous verification workflows powered by the OLYMPUS architecture.</p>
+        <h2 class="section-title">Assessment <span class="text-gradient">Workflow</span></h2>
       </div>
 
-      <div class="bento-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); grid-auto-rows: auto;">
-        <div class="bento-item">
-          <h3 class="bento-title">Evidence Verification</h3>
-          <p class="bento-text">Every finding undergoes structured verification and evidence review to help reduce false positives through multi-agent cross-analysis.</p>
-        </div>
-        <div class="bento-item">
-          <h3 class="bento-title">Independent Review</h3>
-          <p class="bento-text">A bounded, non-destructive evaluation process that verifies assessment requirements independently of the initial analysis.</p>
-        </div>
-        <div class="bento-item">
-          <h3 class="bento-title">Emerging Threat Monitoring</h3>
-          <p class="bento-text">Continuous review of new vulnerabilities and security advisories to identify and respond to risks relevant to assessed websites.</p>
-        </div>
-        <div class="bento-item">
-          <h3 class="bento-title">Certification Eligibility</h3>
-          <p class="bento-text">Deterministic policy evaluation based on verified evidence and mandatory assessment criteria to determine certification status.</p>
+      <div style="max-width: 900px; margin: 0 auto;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+          <div style="background: var(--elevated-surface); border: 1px solid var(--muted-border); border-radius: 16px; padding: 2rem; position: relative;">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--emerald), var(--electric-cyan)); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-weight: 800; color: var(--obsidian);">01</div>
+            <h3 style="margin-bottom: 0.75rem;">Scope & Configure</h3>
+            <p class="text-muted">Define assessment scope, import threat intelligence, configure LLM provider keys, and set evidence requirements.</p>
+          </div>
+
+          <div style="background: var(--elevated-surface); border: 1px solid var(--muted-border); border-radius: 16px; padding: 2rem; position: relative;">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--emerald), var(--electric-cyan)); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-weight: 800; color: var(--obsidian);">02</div>
+            <h3 style="margin-bottom: 0.75rem;">Execute Analysis</h3>
+            <p class="text-muted">Launch coordinated multi-agent assessment. Orchestration agent manages workflow while specialist agents analyze in parallel.</p>
+          </div>
+
+          <div style="background: var(--elevated-surface); border: 1px solid var(--muted-border); border-radius: 16px; padding: 2rem; position: relative;">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--emerald), var(--electric-cyan)); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-weight: 800; color: var(--obsidian);">03</div>
+            <h3 style="margin-bottom: 0.75rem;">Correlate & Validate</h3>
+            <p class="text-muted">Evidence correlation engine cross-references findings, identifies attack chains, and prioritizes by exploitability and business impact.</p>
+          </div>
+
+          <div style="background: var(--elevated-surface); border: 1px solid var(--muted-border); border-radius: 16px; padding: 2rem; position: relative;">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--emerald), var(--electric-cyan)); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-weight: 800; color: var(--obsidian);">04</div>
+            <h3 style="margin-bottom: 0.75rem;">Review & Report</h3>
+            <p class="text-muted">Analysts validate findings in evidence workspace, collaborate on remediation guidance, and generate professional reports.</p>
+          </div>
+
+          <div style="background: var(--elevated-surface); border: 1px solid var(--muted-border); border-radius: 16px; padding: 2rem; position: relative;">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--emerald), var(--electric-cyan)); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-weight: 800; color: var(--obsidian);">05</div>
+            <h3 style="margin-bottom: 0.75rem;">Persist & Learn</h3>
+            <p class="text-muted">Cortex stores assessment context, evidence relationships, and team knowledge for future engagement continuity.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -284,48 +286,59 @@
 
   <section class="section" style="background: var(--midnight);">
     <div class="container" style="text-align: center; max-width: 800px;">
-      <h2 class="section-title">Transparency &amp; <span class="text-gradient">Disclosure</span></h2>
-      <p class="text-muted" style="margin-bottom: 2rem;">
-        Sentriora uses third-party foundation models within its branded OLYMPUS agent identities. We do not claim to have developed our own foundation models. All security assessment capabilities are planned features currently in pre-launch development.
+      <h2 class="section-title">Transparency &amp; <span class="text-gradient">Limitations</span></h2>
+      <p class="text-muted" style="max-width: 700px; margin: 0 auto 1.5rem; font-size: 1.05rem;">
+        METIS is an AI-powered workspace that augments human security analysis. It does not autonomously test targets, guarantee vulnerability discovery, or replace expert judgment. All assessments require explicit authorization and human validation.
       </p>
-      <a href="/register/" class="btn btn-primary">Join Early Access</a>
+      <p class="text-muted" style="max-width: 700px; margin: 0 auto 2rem;">
+        Customer-provided LLM models mean data processing occurs through your chosen provider. Sentriora does not train on customer data. Cortex memory is isolated per customer organization.
+      </p>
+      <a href="/request-access/" class="btn btn-primary">Request Private Beta Access</a>
     </div>
   </section>
 
   <footer class="footer">
-    <div class="container" style="text-align: center;">
-      <p class="text-muted" style="font-size: 0.85rem;">&copy; 2026 Sentriora. All rights reserved.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="logo footer-logo">
+            <img src="/favicon.svg" alt="Sentriora Logo" class="logo-icon">
+            <span>SENTRIORA</span>
+          </a>
+          <p class="footer-description">Security Verified. Trust Earned. AI-powered website security assessments for the modern web.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Products</h4>
+          <ul class="footer-links">
+            <li><a href="/metis/" class="footer-link">METIS</a></li>
+            <li><a href="/enterprise/" class="footer-link">Enterprise</a></li>
+            <li><a href="/pricing/" class="footer-link">Pricing</a></li>
+            <li><a href="/resources/" class="footer-link">Resources</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Trust</h4>
+          <ul class="footer-links">
+            <li><a href="/verify/" class="footer-link">Verify Badge</a></li>
+            <li><a href="/privacy/" class="footer-link">Privacy Notice</a></li>
+            <li><a href="/terms/" class="footer-link">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Contact</h4>
+          <ul class="footer-links">
+            <li><a href="/request-access/" class="footer-link">Request Access</a></li>
+            <li><a href="/login/" class="footer-link">Login</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sentriora. All rights reserved.</p>
+        <p>Sentriora v0.1 — Pre-Launch Edition</p>
+      </div>
     </div>
   </footer>
 
-  <script>
-    // Update SVG connections on load and resize
-    function updateConnections() {
-      const zeus = document.getElementById('zeus-node');
-      const athena = document.getElementById('athena-node');
-      const heph = document.getElementById('heph-node');
-      const svg = document.getElementById('connections-svg');
-      if (zeus && athena && heph && svg) {
-        const rect = svg.getBoundingClientRect();
-        const z = zeus.getBoundingClientRect();
-        const a = athena.getBoundingClientRect();
-        const h = heph.getBoundingClientRect();
-
-        const connAthena = document.getElementById('conn-athena');
-        const connHeph = document.getElementById('conn-heph');
-
-        if (connAthena) {
-          connAthena.setAttribute('d', `M ${z.left + z.width/2 - rect.left} ${z.bottom - rect.top} L ${a.left + a.width/2 - rect.left} ${a.top - rect.top}`);
-        }
-        if (connHeph) {
-          connHeph.setAttribute('d', `M ${z.left + z.width/2 - rect.left} ${z.bottom - rect.top} L ${h.left + h.width/2 - rect.left} ${h.top - rect.top}`);
-        }
-      }
-    }
-    window.addEventListener('resize', updateConnections);
-    window.addEventListener('load', updateConnections);
-    setTimeout(updateConnections, 100);
-    setTimeout(updateConnections, 500);
-  </script>
+  <script src="/assets/js/main.js"></script>
 </body>
 </html>

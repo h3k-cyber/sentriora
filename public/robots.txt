@@ -2,8 +2,10 @@
 User-agent: *
 Allow: /
 
-# Disallow registration confirmation page from indexing
+# Disallow private/auth pages from indexing
+Disallow: /login/
 Disallow: /registered/
+Disallow: /account/
 
 # Sitemap location
 Sitemap: https://sentriora.netlify.app/sitemap.xml

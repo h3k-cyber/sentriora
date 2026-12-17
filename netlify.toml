@@ -1,8 +1,12 @@
 [build]
   publish = "public"
+  functions = "netlify/functions"
 
-# Netlify Configuration for Sentriora Pre-Launch Website
-# Static site with Netlify Forms
+# Netlify Configuration for Sentriora
+# Static site with Netlify Functions for backend API
+
+# Build command (optional - for TypeScript compilation if needed)
+# command = "npm run build"
 
 # Security Headers
 [[headers]]
@@ -12,7 +16,7 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
     X-Frame-Options = "DENY"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 
 # Cache static assets
 [[headers]]
@@ -55,8 +59,22 @@
   [headers.values]
     Cache-Control = "public, max-age=3600, must-revalidate"
 
-# Redirects (if needed)
-# [[redirects]]
-#   from = "/registered"
-#   to = "/registered/"
-#   status = 200
+# Function headers (CORS for API endpoints)
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://sentriora.netlify.app"
+    Access-Control-Allow-Methods = "POST, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type"
+    Access-Control-Max-Age = "86400"
+
+# Redirects
+[[redirects]]
+  from = "/registered"
+  to = "/registered/"
+  status = 200
+
+[[redirects]]
+  from = "/verify/demo"
+  to = "/verify/demo/"
+  status = 200

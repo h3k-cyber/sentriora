@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Sentriora</title>
+  <meta name="description" content="Sign in to your Sentriora account to manage product access, subscriptions, and settings.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist+Mono&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://sentriora.netlify.app/login/">
+  <meta name="robots" content="noindex, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Login | Sentriora">
+  <meta property="og:description" content="Sign in to your Sentriora account to manage product access, subscriptions, and settings.">
+  <meta property="og:url" content="https://sentriora.netlify.app/login/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sentriora.netlify.app/assets/images/og-default.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Login | Sentriora">
+  <meta name="twitter:description" content="Sign in to your Sentriora account to manage product access, subscriptions, and settings.">
+
+  <style>
+    .auth-page { padding-top: 120px; padding-bottom: 6rem; }
+    .auth-wrapper { max-width: 420px; margin: 0 auto; }
+    .auth-card {
+      background: var(--midnight);
+      border: 1px solid var(--muted-border);
+      border-radius: 20px;
+      padding: 2.5rem;
+    }
+    .auth-header { text-align: center; margin-bottom: 2rem; }
+    .auth-header h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+    .auth-header p { color: var(--secondary-text); }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label { display: block; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 500; color: var(--secondary-text); }
+    .form-input { width: 100%; padding: 0.75rem 1rem; background: var(--obsidian); border: 1px solid var(--muted-border); border-radius: 8px; color: var(--pearl-white); font-size: 0.95rem; transition: border-color 0.2s ease; }
+    .form-input:focus { border-color: var(--emerald); outline: none; }
+    .form-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-size: 0.85rem; }
+    .form-row a { color: var(--electric-cyan); }
+    .form-row a:hover { text-decoration: underline; }
+    .checkbox-label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+    .btn-submit { width: 100%; margin-top: 0.5rem; }
+    .auth-footer { text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--muted-border); color: var(--secondary-text); font-size: 0.85rem; }
+    .auth-footer a { color: var(--electric-cyan); }
+    .auth-footer a:hover { text-decoration: underline; }
+    .error-message { display: none; padding: 0.75rem; background: rgba(239, 68, 68, 0.1); border: 1px solid #EF4444; border-radius: 8px; color: #EF4444; font-size: 0.85rem; margin-bottom: 1rem; }
+    .error-message.visible { display: block; }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-container">
+      <a href="/" class="logo">
+        <img src="/favicon.svg" alt="Sentriora Logo" class="logo-icon">
+        <span>SENTRIORA</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/metis/" class="nav-link">METIS</a></li>
+        <li><a href="/enterprise/" class="nav-link">Enterprise</a></li>
+        <li><a href="/verify/" class="nav-link">Verify Badge</a></li>
+        <li><a href="/pricing/" class="nav-link">Pricing</a></li>
+        <li><a href="/request-access/" class="btn btn-primary">Request Access</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="auth-page container">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Sign In</h1>
+          <p>Access your Sentriora account</p>
+        </div>
+
+        <form id="login-form">
+          <div class="error-message" id="error-message"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-input" type="email" id="email" name="email" required placeholder="you@company.com" autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-input" type="password" id="password" name="password" required placeholder="••••••••" autocomplete="current-password">
+          </div>
+
+          <div class="form-row">
+            <label class="checkbox-label">
+              <input type="checkbox" name="remember"> Remember me
+            </label>
+            <a href="/forgot-password/" style="color: var(--electric-cyan);">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Don't have an account? <a href="/request-access/">Request access</a></p>
+          <p style="margin-top: 0.5rem;"><a href="/">← Back to home</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="text-align: center;">
+      <p class="text-muted" style="font-size: 0.85rem;">&copy; 2026 Sentriora. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('.btn-submit');
+      const errorEl = document.getElementById('error-message');
+
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      errorEl.classList.remove('visible');
+
+      const email = form.email.value.trim();
+      const password = form.password.value;
+
+      // Simulated auth - replace with Supabase auth call
+      await new Promise(r => setTimeout(r, 1500));
+
+      // Demo: any email/password works for demo
+      if (email && password) {
+        // Store session indicator
+        sessionStorage.setItem('sentriora_auth', 'demo');
+        window.location.href = '/account/';
+      } else {
+        errorEl.textContent = 'Please enter both email and password';
+        errorEl.classList.add('visible');
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Sign In';
+    });
+  </script>
+</body>
+</html>
